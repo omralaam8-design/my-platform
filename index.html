@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساحة التعلّم المرنة</title>
+  <style>
+    /* 1. الألوان الأساسية: الوضع الهادئ المريح للعين (الافتراضي) */
+    :root {
+      --bg-page: #FAF6EE;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1EBE0;
+      --text-main: #1F2421;
+      --text-muted: #525B56;
+      --primary: #1D5B79;
+      --primary-hover: #14435A;
+      --primary-text: #FFFFFF;
+      --safe-bg: #E7F3EC;
+      --safe-text: #1B5E38;
+      --accent-bg: #E6F1F6;
+      --border: #D5CCC0;
+      --focus-color: #D97706;
+
+      --font-size: 19px;
+      --line-height: 1.85;
+      --speed: 0.25s;
+    }
+
+    /* الوضع الليلي المريح */
+    [data-theme="dark"] {
+      --bg-page: #15181C;
+      --bg-card: #20252B;
+      --bg-soft: #2A3038;
+      --text-main: #EAECEF;
+      --text-muted: #B0B8C2;
+      --primary: #5EB1DF;
+      --primary-hover: #4299C9;
+      --primary-text: #0E1216;
+      --safe-bg: #1B3828;
+      --safe-text: #A3E6BE;
+      --accent-bg: #1D313F;
+      --border: #3B424D;
+      --focus-color: #FBBF24;
+    }
+
+    /* وضع التباين العالي */
+    [data-theme="high-contrast"] {
+      --bg-page: #000000;
+      --bg-card: #0A0A0A;
+      --bg-soft: #1A1A1A;
+      --text-main: #FFFFFF;
+      --text-muted: #FFE600;
+      --primary: #FFE600;
+      --primary-hover: #FFF066;
+      --primary-text: #000000;
+      --safe-bg: #003314;
+      --safe-text: #85FFAD;
+      --accent-bg: #262200;
+      --border: #FFFFFF;
+      --focus-color: #00FFFF;
+    }
+
+    /* تعطيل الحركة تماماً عند تفعيل خيار تقليل الحركة */
+    [data-reduce-motion="true"] * {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      text-align: right;
+      transition: background-color var(--speed), color var(--speed);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-color);
+      outline-offset: 3px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* الشريط العلوي */
+    .top-bar {
+      background-color: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .top-bar-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: bold;
+      font-size: 1.15em;
+    }
+
+    .top-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* أزرار كبيرة وواضحة */
+    button {
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color var(--speed), border-color var(--speed);
+    }
+
+    button:hover:not(:disabled) {
+      background-color: var(--bg-soft);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background-color: var(--accent-bg);
+      border-color: transparent;
+    }
+
+    .btn-active {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 760px;
+      margin: 26px auto;
+      padding: 0 18px 60px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.45;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.92em;
+    }
+
+    /* لوحة التخصيص المرنة */
+    .settings-panel {
+      background-color: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .settings-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .setting-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-label {
+      font-weight: bold;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* مؤشر التقدم والحفظ */
+    .status-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .safe-pill {
+      background-color: var(--safe-bg);
+      color: var(--safe-text);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.88em;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 33%;
+      transition: width var(--speed);
+    }
+
+    /* صندوق نص الدرس */
+    .lesson-content-box {
+      background-color: var(--bg-soft);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 18px 0;
+    }
+
+    .lesson-content-box p {
+      margin-top: 0;
+      max-width: 60ch;
+    }
+
+    .simple-box {
+      margin-top: 16px;
+      padding: 18px;
+      background-color: var(--accent-bg);
+      border-right: 5px solid var(--primary);
+      border-radius: 10px;
+    }
+
+    .captions-box {
+      margin-top: 16px;
+      padding: 16px;
+      background-color: var(--bg-card);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .lesson-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 2px solid var(--bg-soft);
+    }
+
+    /* التقييم المريح */
+    .choice-list {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: right;
+      padding: 14px 18px;
+    }
+
+    .choice-btn.selected {
+      background-color: var(--accent-bg);
+      border-color: var(--primary);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1em;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 8px;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background-color: var(--safe-bg);
+      color: var(--safe-text);
+      font-weight: 600;
+    }
+
+    .neutral-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background-color: var(--accent-bg);
+      border: 1px solid var(--border);
+    }
+
+    /* شاشة الاستراحة الآمنة */
+    .break-card {
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .breath-circle {
+      width: 120px;
+      height: 120px;
+      margin: 26px auto;
+      border-radius: 50%;
+      background-color: var(--accent-bg);
+      border: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      animation: breathe 6s infinite ease-in-out;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    /* نافذة المساعدة السرية */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي الثابت -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">مساحة التعلّم المرنة</div>
+      <div class="top-buttons">
+        <button type="button" id="toggleSettingsBtn" aria-expanded="false">⚙️ تخصيص الشاشة</button>
+        <button type="button" id="breakBtn" class="btn-soft">☕ أحتاج استراحة</button>
+        <button type="button" id="helpBtn">🔒 طلب مساعدة بسرية</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- لوحة التخصيص المرنة (تظهر وتختفي عند الضغط على زر تخصيص الشاشة) -->
+    <section id="settingsPanel" class="settings-panel hidden" aria-label="لوحة تخصيص الشاشة والراحة">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 style="margin:0;">تخصيص الشاشة حسب راحتك</h2>
+        <button type="button" id="closeSettingsBtn">✕ إخفاء</button>
+      </div>
+
+      <div class="settings-grid">
+        <!-- حجم الخط -->
+        <div class="setting-row">
+          <span class="setting-label">حجم الخط (<span id="fontDisplay">19</span> px)</span>
+          <div class="btn-group">
+            <button type="button" id="fontDecreaseBtn">أ- تصغير الخط</button>
+            <button type="button" id="fontIncreaseBtn">أ+ تكبير الخط</button>
+            <button type="button" id="fontResetBtn">الحجم الافتراضي</button>
+          </div>
+        </div>
+
+        <!-- الألوان والتباين -->
+        <div class="setting-row">
+          <span class="setting-label">الألوان والتباين</span>
+          <div class="btn-group">
+            <button type="button" id="themeCalmBtn">☀️ وضع هادئ</button>
+            <button type="button" id="themeDarkBtn">🌙 وضع ليلي</button>
+            <button type="button" id="themeContrastBtn">👁️ تباين عالٍ</button>
+          </div>
+        </div>
+
+        <!-- الحركة والتنبيهات -->
+        <div class="setting-row">
+          <span class="setting-label">الحركة والتنبيهات</span>
+          <div class="btn-group">
+            <button type="button" id="reduceMotionBtn">✨ تقليل الحركة والتنبيهات: متوقف</button>
+          </div>
+        </div>
+
+        <!-- الصوت والترجمة -->
+        <div class="setting-row">
+          <span class="setting-label">الصوت والترجمة النصية</span>
+          <div class="btn-group">
+            <button type="button" id="toggleCaptionsBtn">💬 الترجمة النصية: مفعّلة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقة الدرس والتقييم -->
+    <section id="mainLessonCard" class="card" aria-live="polite">
+      <div class="status-header">
+        <span id="stepCounter" style="font-weight:bold;">الخطوة 1 من 3</span>
+        <span id="autoSaveBadge" class="safe-pill">✓ محفوظ تلقائياً</span>
+      </div>
+
+      <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <h1 id="stepTitle"></h1>
+      <p id="stepSubtitle" class="muted"></p>
+
+      <!-- منطقة المحتوى المتغير -->
+      <div id="dynamicContent"></div>
+
+      <!-- رسالة تأكيد التخطي أو الحفظ -->
+      <div id="actionFeedback" class="hidden"></div>
+
+      <!-- أزرار التنقل أسفل البطاقة -->
+      <div class="lesson-nav">
+        <div class="btn-group">
+          <button type="button" id="prevStepBtn">→ الخطوة السابقة</button>
+          <button type="button" id="skipActivityBtn">⏭️ تخطي هذا النشاط الآن</button>
+        </div>
+        <button type="button" id="nextStepBtn" class="btn-primary">الخطوة التالية ←</button>
+      </div>
+    </section>
+
+    <!-- شاشة الاستراحة الآمنة -->
+    <section id="breakScreen" class="card break-card hidden" aria-labelledby="breakTitle">
+      <h1 id="breakTitle">خذ وقتك بالكامل في هذه الاستراحة</h1>
+      <p>لا بأس أبداً بالتوقف عند الشعور بالتعب أو التشتت. مكانك وإجاباتك محفوظة بأمان تام.</p>
+      
+      <div class="breath-circle" aria-hidden="true">تنفس بهدوء</div>
+      
+      <p class="muted">يمكنك إغلاق الصفحة الآن والعودة لاحقاً، أو المتابعة متى شعرت بالجاهزية.</p>
+      <div class="btn-group" style="justify-content:center; margin-top:24px;">
+        <button type="button" id="resumeFromBreakBtn" class="btn-primary">أنا جاهز للعودة للدرس</button>
+        <button type="button" id="helpFromBreakBtn">🔒 التحدث مع مختص بسرية</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة طلب المساعدة السرية -->
+  <div id="helpModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="helpModalTitle" style="margin:0;">طلب مساعدة بسرية</h2>
+        <button type="button" id="closeHelpBtn" aria-label="إغلاق">✕ إغلاق</button>
+      </div>
+
+      <div class="safe-pill" style="display:block; border-radius:10px; margin-bottom:16px;">
+        🔒 هذه الرسالة خاصة تماماً؛ لن يراها غير المعلم أو المختص المسؤول.
+      </div>
+
+      <p>اختر سبباً سريعاً أو اكتب سؤالك بهدوء:</p>
+      <div class="btn-group" style="margin-bottom:12px;">
+        <button type="button" class="quick-help-btn" data-msg="أحتاج توضيحاً أبسط لهذه الخطوة">لم أفهم هذه الخطوة</button>
+        <button type="button" class="quick-help-btn" data-msg="أشعر بضغط وأحتاج تخفيف المهمة">أشعر بضغط</button>
+        <button type="button" class="quick-help-btn" data-msg="لدي استفسار بسيط حول التقييم">سؤال عن التقييم</button>
+      </div>
+
+      <label for="helpTextarea" style="font-weight:bold;">رسالتك:</label>
+      <textarea id="helpTextarea" placeholder="اكتب ما تحتاج توضيحه هنا بكلمات بسيطة..."></textarea>
+
+      <div id="helpConfirmation" class="feedback-box hidden">
+        ✓ تم إرسال طلبك بسرية وهدوء. سيصلك الرد داخل مساحتك الخاصة.
+      </div>
+
+      <div class="btn-group" style="margin-top:18px;">
+        <button type="button" id="sendHelpBtn" class="btn-primary">إرسال بسرية</button>
+        <button type="button" id="cancelHelpBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // بيانات الدرس القصير (خطوتان واضحتان + تقييم مريح)
+    const lessonSteps = [
+      {
+        title: "الخطوة 1: قاعدة الخمس دقائق للبداية الهادئة",
+        subtitle: "اقرأ أو استمع بهدوء، ويمكنك التبسيط أو الحفظ في أي وقت.",
+        mainText: "عندما تشعر أن الواجب أو الدرس كبير ومُرهق، لا تجبر نفسك على إنهائه كله مرة واحدة. اطلب من نفسك العمل لمدة خمس دقائق فقط، فهذا يكسر حاجز التوتر ويجعل البداية سهلة.",
+        simpleText: "الشرح الأبسط: لا تفكر في الدرس كله! قل لنفسك: (سأقرأ سطرين فقط خلال 5 دقائق، وبعدها لي الحرية في التوقف أو الإكمال). مثال: افتح الصفحة، اقرأ الفكرة الأولى فقط، ثم ارتح.",
+        captionText: "النص المرافق (الترجمة): البدء بخمس دقائق فقط يزيل شعور الضغط، ويساعدك على التحرك خطوة بسيطة دون خوف من حجم المهمة."
+      },
+      {
+        title: "الخطوة 2: تقسيم المهمة إلى أجزاء صغيرة",
+        subtitle: "كل جزء صغير تنجزه يستحق التقدير.",
+        mainText: "بدلاً من التعامل مع مهمة واحدة طويلة، قسّمها إلى ثلاث مهام صغيرة واضحة ومحددة. أنجز مهمة واحدة، ضع أمامها علامة إنجاز، ثم خذ راحة قصيرة قبل المهمة التالية.",
+        simpleText: "الشرح الأبسط: تخيل المهمة كسلم من 3 درجات صغيرة. الدرجة 1: اقرأ العنوان والملخص. الدرجة 2: افهم مثالاً واحداً. الدرجة 3: اكتب جملة قصيرة عما فهمته.",
+        captionText: "النص المرافق (الترجمة): تقسيم الواجب إلى 3 خطوات صغيرة يجعل ذهنك هادئاً ويرفع قدرتك على الفهم دون إرهاق."
+      },
+      {
+        title: "الخطوة 3: تقييم مريح (بدون وقت محدد)",
+        subtitle: "لا يوجد مؤقت زمني ولا درجات عقابية. أجب بالطريقة التي تريحك أو تخطَّ النشاط مؤقتاً.",
+        isAssessment: true
+      }
+    ];
+
+    // الحالة الافتراضية للمستخدم
+    let appState = {
+      step: 0,
+      fontSize: 19,
+      theme: 'calm',
+      reduceMotion: false,
+      captionsOn: true,
+      simpleMode: false,
+      selectedChoice: null,
+      shortAnswer: '',
+      skippedSteps: [],
+      assessmentSaved: false
+    };
+
+    // استرجاع الحالة المحفوظة بأمان
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem('calmEduPrototype');
+        if (raw) {
+          appState = { ...appState, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress(customMessage) {
+      try {
+        localStorage.setItem('calmEduPrototype', JSON.stringify(appState));
+      } catch (e) {}
+
+      const badge = document.getElementById('autoSaveBadge');
+      if (appState.reduceMotion) {
+        badge.textContent = '✓ محفوظ';
+      } else {
+        badge.textContent = customMessage || '✓ محفوظ تلقائياً';
+      }
+    }
+
+    // تطبيق إعدادات التخصيص على الصفحة
+    function applySettingsUI() {
+      document.documentElement.style.setProperty('--font-size', appState.fontSize + 'px');
+      document.getElementById('fontDisplay').textContent = appState.fontSize;
+
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      document.documentElement.setAttribute('data-reduce-motion', appState.reduceMotion ? 'true' : 'false');
+
+      // تحديث أزرار الألوان النشطة
+      document.getElementById('themeCalmBtn').classList.toggle('btn-active', appState.theme === 'calm');
+      document.getElementById('themeDarkBtn').classList.toggle('btn-active', appState.theme === 'dark');
+      document.getElementById('themeContrastBtn').classList.toggle('btn-active', appState.theme === 'high-contrast');
+
+      // تحديث زر تقليل الحركة والتنبيهات
+      const motionBtn = document.getElementById('reduceMotionBtn');
+      motionBtn.textContent = '✨ تقليل الحركة والتنبيهات: ' + (appState.reduceMotion ? 'مفعّل ✓' : 'متوقف');
+      motionBtn.classList.toggle('btn-active', appState.reduceMotion);
+
+      // تحديث زر الترجمة
+      const capBtn = document.getElementById('toggleCaptionsBtn');
+      capBtn.textContent = '💬 الترجمة النصية: ' + (appState.captionsOn ? 'مفعّلة ✓' : 'متوقفة');
+      capBtn.classList.toggle('btn-active', appState.captionsOn);
+
+      // إخفاء تنبيهات الحالة غير الضرورية إذا كان وضع تقليل الحركة والتنبيهات مفعلاً
+      document.getElementById('autoSaveBadge').classList.toggle('hidden', appState.reduceMotion);
+    }
+
+    // عرض الخطوة الحالية
+    function renderCurrentStep() {
+      stopSpeaking();
+      const total = lessonSteps.length;
+      const current = lessonSteps[appState.step];
+
+      document.getElementById('stepCounter').textContent = `الخطوة ${appState.step + 1} من ${total}`;
+      document.getElementById('progressFill').style.width = (((appState.step + 1) / total) * 100) + '%';
+      document.getElementById('progressBar').setAttribute('aria-valuenow', appState.step + 1);
+
+      document.getElementById('stepTitle').textContent = current.title;
+      document.getElementById('stepSubtitle').textContent = current.subtitle;
+
+      document.getElementById('prevStepBtn').disabled = (appState.step === 0);
+      document.getElementById('nextStepBtn').textContent = (appState.step === total - 1) ? 'العودة لبداية الدرس ↺' : 'الخطوة التالية ←';
+
+      const container = document.getElementById('dynamicContent');
+      const feedbackEl = document.getElementById('actionFeedback');
+      feedbackEl.className = 'hidden';
+      feedbackEl.innerHTML = '';
+
+      if (current.isAssessment) {
+        renderAssessment(container);
+      } else {
+        renderLessonStep(container, current);
+      }
+    }
+
+    function renderLessonStep(container, stepData) {
+      const isSimple = appState.simpleMode;
+      const simpleHtml = isSimple
+        ? `<div class="simple-box"><strong>✨ الشرح بأسلوب أبسط:</strong><p style="margin:8px 0 0;">${stepData.simpleText}</p></div>`
+        : '';
+
+      const captionsHtml = appState.captionsOn
+        ? `<div class="captions-box"><strong>💬 الترجمة والنص المرافق:</strong><p style="margin:6px 0 0;">${stepData.captionText}</p></div>`
+        : '';
+
+      container.innerHTML = `
+        <div class="lesson-content-box">
+          <p>${stepData.mainText}</p>
+          ${simpleHtml}
+          ${captionsHtml}
+        </div>
+
+        <div class="lesson-tools">
+          <button type="button" id="speakBtn" class="btn-primary">🔊 قراءة النص بصوت</button>
+          <button type="button" id="stopSpeakBtn" class="hidden">⏹️ إيقاف الصوت</button>
+          <button type="button" id="simplifyBtn" class="${isSimple ? 'btn-active' : ''}">
+            ${isSimple ? '✓ تم عرض الشرح الأبسط (إخفاء)' : '✨ أعد الشرح بأسلوب أبسط'}
+          </button>
+          <button type="button" id="manualSaveBtn">💾 حفظ مكاني تلقائياً</button>
+        </div>
+        <div id="speechStatus" class="muted hidden" style="margin-top:10px;"></div>
+      `;
+
+      // ربط الأحداث للأزرار داخل الدرس
+      document.getElementById('speakBtn').addEventListener('click', speakCurrentContent);
+      document.getElementById('stopSpeakBtn').addEventListener('click', stopSpeaking);
+
+      document.getElementById('simplifyBtn').addEventListener('click', () => {
+        appState.simpleMode = !appState.simpleMode;
+        saveProgress();
+        renderCurrentStep();
+      });
+
+      document.getElementById('manualSaveBtn').addEventListener('click', () => {
+        saveProgress('✓ تم حفظ مكانك بنجاح');
+        showInlineMessage(`✓ تم حفظ مكانك عند (${stepData.title}). يمكنك العودة في أي وقت.`, 'feedback-box');
+      });
+    }
+
+    function renderAssessment(container) {
+      const savedBanner = appState.assessmentSaved
+        ? `<div class="feedback-box" style="margin-bottom:16px;">✓ تم حفظ إجابتك وملاحظتك بهدوء. شكراً لجهدك!</div>`
+        : '';
+
+      container.innerHTML = `
+        ${savedBanner}
+        <div class="lesson-content-box">
+          <p><strong>سؤال بسيط للفهم:</strong> إذا كان لديك واجب طويل يسبب لك توتراً، ما أفضل خطوة تبدأ بها؟</p>
+          
+          <div class="choice-list">
+            <button type="button" class="choice-btn ${appState.selectedChoice === 0 ? 'selected' : ''}" data-idx="0">
+              أ) محاولة إنهاء كل شيء دفعة واحدة دون راحة
+            </button>
+            <button type="button" class="choice-btn ${appState.selectedChoice === 1 ? 'selected' : ''}" data-idx="1">
+              ب) تقسيمه لأجزاء صغيرة والبدء بـ 5 دقائق فقط
+            </button>
+          </div>
+          <div id="choiceResult"></div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;">
+
+          <label for="shortAnswerInput" style="font-weight:bold; display:block;">
+            أو اكتب إجابة قصيرة / ملاحظة بلغتك (اختياري):
+          </label>
+          <textarea id="shortAnswerInput" placeholder="مثلاً: سأجرب قاعدة الخمس دقائق اليوم في مادة...">${appState.shortAnswer}</textarea>
+
+          <div class="lesson-tools">
+            <button type="button" id="saveAssessmentBtn" class="btn-primary">✓ حفظ إجابتي</button>
+            <button type="button" id="speakAssessmentBtn">🔊 اقرأ السؤال بصوت</button>
+            <button type="button" id="manualSaveAssessBtn">💾 حفظ مكاني تلقائياً</button>
+          </div>
+        </div>
+      `;
+
+      // أحداث خيارات التقييم
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          appState.selectedChoice = idx;
+          saveProgress();
+          renderCurrentStep();
+
+          const res = document.getElementById('choiceResult');
+          if (idx === 1) {
+            res.innerHTML = `<div class="feedback-box">أحسنت! تقسيم المهمة والبدء بخمس دقائق يخفف الضغط ويساعد على الإنجاز.</div>`;
+          } else {
+            res.innerHTML = `<div class="neutral-box">محاولة قريبة؛ لكن إجبار النفس على إنهاء كل شيء مرة واحدة قد يزيد التعب. جرب الاختيار الثاني لترى الفرق.</div>`;
+          }
+        });
+      });
+
+      // حفظ الإجابة القصيرة أثناء الكتابة تلقائياً
+      const textarea = document.getElementById('shortAnswerInput');
+      textarea.addEventListener('input', (e) => {
+        appState.shortAnswer = e.target.value;
+        saveProgress();
+      });
+
+      document.getElementById('saveAssessmentBtn').addEventListener('click', () => {
+        appState.assessmentSaved = true;
+        saveProgress('✓ تم حفظ الإجابة');
+        renderCurrentStep();
+      });
+
+      document.getElementById('manualSaveAssessBtn').addEventListener('click', () => {
+        saveProgress('✓ تم حفظ مكانك بنجاح');
+        showInlineMessage('✓ مكانك وإجابتك محفوظة بأمان، ويمكنك الإكمال لاحقاً.', 'feedback-box');
+      });
+
+      document.getElementById('speakAssessmentBtn').addEventListener('click', () => {
+        speakText('سؤال بسيط للفهم: إذا كان لديك واجب طويل يسبب لك توتراً، ما أفضل خطوة تبدأ بها؟ الخيار الأول: محاولة إنهاء كل شيء دفعة واحدة. الخيار الثاني: تقسيمه لأجزاء صغيرة والبدء بخمس دقائق فقط.');
+      });
+    }
+
+    // رسائل التفاعل الهادئة
+    function showInlineMessage(text, className) {
+      const box = document.getElementById('actionFeedback');
+      box.className = className;
+      box.textContent = text;
+    }
+
+    // القراءة الصوتية بالمتصفح (Text-to-Speech)
+    function speakCurrentContent() {
+      const current = lessonSteps[appState.step];
+      const textToRead = appState.simpleMode
+        ? current.mainText + ' ... ' + current.simpleText
+        : current.mainText;
+      speakText(textToRead);
+    }
+
+    function speakText(text) {
+      stopSpeaking();
+      const status = document.getElementById('speechStatus');
+      const stopBtn = document.getElementById('stopSpeakBtn');
+
+      if (!('speechSynthesis' in window)) {
+        if (status) {
+          status.textContent = 'متصفحك لا يدعم القراءة الصوتية التلقائية؛ يمكنك استخدام الترجمة النصية الواضحة.';
+          status.classList.remove('hidden');
+        } else {
+          alert('متصفحك لا يدعم القراءة الصوتية التلقائية.');
+        }
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ar-SA';
+      utterance.rate = 0.95;
+
+      // محاولة اختيار صوت عربي متوفر في الجهاز إن وجد
+      const voices = window.speechSynthesis.getVoices();
+      const arabicVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+      if (arabicVoice) {
+        utterance.voice = arabicVoice;
+      }
+
+      if (stopBtn) stopBtn.classList.remove('hidden');
+      if (status) {
+        status.textContent = '🔊 جاري قراءة النص الآن...';
+        status.classList.remove('hidden');
+      }
+
+      utterance.onend = () => {
+        if (stopBtn) stopBtn.classList.add('hidden');
+        if (status) status.classList.add('hidden');
+      };
+
+      utterance.onerror = () => {
+        if (stopBtn) stopBtn.classList.add('hidden');
+        if (status) {
+          status.textContent = 'تعذر تشغيل الصوت في المتصفح حالياً، يمكنك متابعة القراءة والترجمة النصية.';
+          status.classList.remove('hidden');
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeaking() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const stopBtn = document.getElementById('stopSpeakBtn');
+      const status = document.getElementById('speechStatus');
+      if (stopBtn) stopBtn.classList.add('hidden');
+      if (status) status.classList.add('hidden');
+    }
+
+    // ربط أزرار الشريط العلوي ولوحة التخصيص
+    const settingsPanel = document.getElementById('settingsPanel');
+    const toggleSettingsBtn = document.getElementById('toggleSettingsBtn');
+
+    toggleSettingsBtn.addEventListener('click', () => {
+      const isHidden = settingsPanel.classList.toggle('hidden');
+      toggleSettingsBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      settingsPanel.classList.add('hidden');
+      toggleSettingsBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // تكبير وتصغير الخط
+    document.getElementById('fontIncreaseBtn').addEventListener('click', () => {
+      if (appState.fontSize < 28) {
+        appState.fontSize += 2;
+        applySettingsUI();
+        saveProgress();
+      }
+    });
+
+    document.getElementById('fontDecreaseBtn').addEventListener('click', () => {
+      if (appState.fontSize > 15) {
+        appState.fontSize -= 2;
+        applySettingsUI();
+        saveProgress();
+      }
+    });
+
+    document.getElementById('fontResetBtn').addEventListener('click', () => {
+      appState.fontSize = 19;
+      applySettingsUI();
+      saveProgress();
+    });
+
+    // تغيير الألوان والتباين
+    document.getElementById('themeCalmBtn').addEventListener('click', () => {
+      appState.theme = 'calm';
+      applySettingsUI();
+      saveProgress();
+    });
+
+    document.getElementById('themeDarkBtn').addEventListener('click', () => {
+      appState.theme = 'dark';
+      applySettingsUI();
+      saveProgress();
+    });
+
+    document.getElementById('themeContrastBtn').addEventListener('click', () => {
+      appState.theme = 'high-contrast';
+      applySettingsUI();
+      saveProgress();
+    });
+
+    // تقليل الحركة والتنبيهات
+    document.getElementById('reduceMotionBtn').addEventListener('click', () => {
+      appState.reduceMotion = !appState.reduceMotion;
+      applySettingsUI();
+      saveProgress();
+    });
+
+    // تشغيل/إيقاف الترجمة
+    document.getElementById('toggleCaptionsBtn').addEventListener('click', () => {
+      appState.captionsOn = !appState.captionsOn;
+      applySettingsUI();
+      saveProgress();
+      renderCurrentStep();
+    });
+
+    // التنقل بين الخطوات والتخطي الآمن
+    document.getElementById('prevStepBtn').addEventListener('click', () => {
+      if (appState.step > 0) {
+        appState.step--;
+        appState.simpleMode = false;
+        saveProgress();
+        renderCurrentStep();
+      }
+    });
+
+    document.getElementById('nextStepBtn').addEventListener('click', () => {
+      if (appState.step < lessonSteps.length - 1) {
+        appState.step++;
+      } else {
+        appState.step = 0;
+      }
+      appState.simpleMode = false;
+      saveProgress();
+      renderCurrentStep();
+    });
+
+    document.getElementById('skipActivityBtn').addEventListener('click', () => {
+      if (!appState.skippedSteps.includes(appState.step)) {
+        appState.skippedSteps.push(appState.step);
+      }
+      saveProgress();
+      if (appState.step < lessonSteps.length - 1) {
+        appState.step++;
+        appState.simpleMode = false;
+        renderCurrentStep();
+        showInlineMessage('تم تخطي النشاط السابق بهدوء دون أي تأثير على تقدمك. يمكنك العودة إليه متى شئت.', 'neutral-box');
+      } else {
+        showInlineMessage('تم تخطي هذا التقييم مؤقتاً بدون أي عقوبة. تقدمك محفوظ ويمكنك العودة إليه في أي وقت.', 'neutral-box');
+      }
+    });
+
+    // أزرار الاستراحة الآمنة
+    document.getElementById('breakBtn').addEventListener('click', () => {
+      stopSpeaking();
+      document.getElementById('mainLessonCard').classList.add('hidden');
+      settingsPanel.classList.add('hidden');
+      document.getElementById('breakScreen').classList.remove('hidden');
+    });
+
+    document.getElementById('resumeFromBreakBtn').addEventListener('click', () => {
+      document.getElementById('breakScreen').classList.add('hidden');
+      document.getElementById('mainLessonCard').classList.remove('hidden');
+    });
+
+    // نافذة المساعدة السرية
+    const helpModal = document.getElementById('helpModal');
+
+    function openHelpModal() {
+      document.getElementById('helpConfirmation').classList.add('hidden');
+      helpModal.classList.remove('hidden');
+    }
+
+    function closeHelpModal() {
+      helpModal.classList.add('hidden');
+    }
+
+    document.getElementById('helpBtn').addEventListener('click', openHelpModal);
+    document.getElementById('helpFromBreakBtn').addEventListener('click', openHelpModal);
+    document.getElementById('closeHelpBtn').addEventListener('click', closeHelpModal);
+    document.getElementById('cancelHelpBtn').addEventListener('click', closeHelpModal);
+
+    document.querySelectorAll('.quick-help-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('helpTextarea').value = btn.dataset.msg;
+      });
+    });
+
+    document.getElementById('sendHelpBtn').addEventListener('click', () => {
+      document.getElementById('helpConfirmation').classList.remove('hidden');
+      document.getElementById('helpTextarea').value = '';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHelpModal();
+      }
+    });
+
+    // تحميل الأصوات مسبقاً في Chrome
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+
+    // بدء التشغيل
+    loadSavedState();
+    applySettingsUI();
+    renderCurrentStep();
+  </script>
+</body>
+</html>
